@@ -1,0 +1,28 @@
+name: Build APK Tema
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: fork
+      - uses: actions/checkout@v4
+        with:
+          repository: nikita36078/J2ME-Loader
+          ref: 1.9.1
+          submodules: recursive
+          path: src
+      - name: Pasang tema
+        run: unzip -o fork/tema-ksatria-biru.zip -d src
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Build
+        working-directory: src
+        run: chmod +x gradlew && ./gradlew assembleOpenDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-ksatria-biru
+          path: src/app/build/outputs/apk/open/debug/*.apk
