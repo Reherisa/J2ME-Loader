@@ -15,6 +15,8 @@ jobs:
           path: src
       - name: Pasang tema
         run: unzip -o fork/tema-ksatria-biru.zip -d src
+      - name: Ganti nama
+        run: sed -i "s/'JL-Debug'/'Blue Knight'/" src/app/build.gradle
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
