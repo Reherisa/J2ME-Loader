@@ -15,6 +15,8 @@ jobs:
           path: src
       - name: Pasang tema
         run: unzip -o fork/tema-ksatria-biru.zip -d src
+      - name: Ambil font
+        run: mkdir -p src/app/src/main/res/font && curl -fL -o src/app/src/main/res/font/knight.ttf "https://github.com/google/fonts/raw/main/ofl/cinzel/Cinzel%5Bwght%5D.ttf"
       - name: Ganti nama
         run: sed -i "s/'JL-Debug'/'Blue Knight'/" src/app/build.gradle
       - uses: actions/setup-java@v4
