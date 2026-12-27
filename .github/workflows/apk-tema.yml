@@ -26,6 +26,8 @@ jobs:
       - name: Build
         working-directory: src
         run: chmod +x gradlew && ./gradlew assembleOpenDebug
+      - name: Ganti nama file
+        run: mv src/app/build/outputs/apk/open/debug/*.apk src/app/build/outputs/apk/open/debug/BlueKnight.apk
       - uses: actions/upload-artifact@v4
         with:
           name: apk-ksatria-biru
