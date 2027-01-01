@@ -1,5 +1,11 @@
 name: Release Blue Knight
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version
+        required: true
+        default: "1.2"
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,6 +21,10 @@ jobs:
           path: src
       - name: Pasang tema
         run: unzip -o fork/blue-knight-release.zip -d src
+      - name: Pasang versi
+        env:
+          VERSION: ${{ inputs.version }}
+        run: grep -rl __VER__ src/app/src/main | xargs sed -i "s/__VER__/$VERSION/g"
       - name: Ambil font
         run: mkdir -p src/app/src/main/res/font && curl -fL -o src/app/src/main/res/font/knight.ttf "https://github.com/google/fonts/raw/main/ofl/cinzel/Cinzel%5Bwght%5D.ttf"
       - uses: actions/setup-java@v4
@@ -31,7 +41,9 @@ jobs:
           KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
         run: chmod +x gradlew && ./gradlew assembleOpenRelease
       - name: Ganti nama file
-        run: mv src/app/build/outputs/apk/open/release/*.apk src/app/build/outputs/apk/open/release/BlueKnight-v1.0.apk
+        env:
+          VERSION: ${{ inputs.version }}
+        run: mv src/app/build/outputs/apk/open/release/*.apk "src/app/build/outputs/apk/open/release/BlueKnight-v$VERSION.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: BlueKnight-release
